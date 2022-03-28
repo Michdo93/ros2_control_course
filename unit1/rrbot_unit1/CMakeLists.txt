@@ -25,14 +25,7 @@ endif()
 ament_package()
 
 install(
-  PROGRAMS
-  launch/position_publisher.py
-  DESTINATION lib/${PROJECT_NAME}
-)
-
-install(
   DIRECTORY
-    launch
     config
 	urdf
   DESTINATION
