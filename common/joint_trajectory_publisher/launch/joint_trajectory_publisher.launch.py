@@ -24,7 +24,7 @@ def generate_launch_description():
         [
             FindPackageShare("joint_trajectory_publisher"),
             "config",
-            "joint_trajectory_publisher.yaml",
+            "lie_down_stand_up_publisher.yaml",
         ]
     )
 
