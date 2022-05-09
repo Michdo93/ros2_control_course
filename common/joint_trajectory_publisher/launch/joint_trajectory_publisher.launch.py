@@ -24,7 +24,7 @@ def generate_launch_description():
         [
             FindPackageShare("joint_trajectory_publisher"),
             "config",
-            "lie_down_stand_up_publisher.yaml",
+            "rrbot_wave_arm_trajectory.yaml",
         ]
     )
 
