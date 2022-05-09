@@ -24,15 +24,6 @@ def generate_launch_description():
         output='screen'
     )
 
-    velocity_converter = Node(
-        package='velocity_pub',
-        name='velocity_pub',
-        executable='velocity_pub',
-        remappings=[
-            ('/cmd_vel_stamped', '/diff_drive_controller/cmd_vel'),
-        ],
-    )
-
     return LaunchDescription([
         load_joint_state_controller,
         RegisterEventHandler(
@@ -41,5 +32,4 @@ def generate_launch_description():
                 on_exit=[load_diff_drive_controller],
             )
         ),
-        velocity_converter,
     ])
