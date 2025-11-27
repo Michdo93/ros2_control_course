@@ -18,7 +18,7 @@ from builtin_interfaces.msg import Duration
 
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 from sensor_msgs.msg import JointState
-
+from rclpy.parameter import Parameter
 
 class PublisherJointTrajectory(Node):
     def __init__(self):
@@ -28,9 +28,9 @@ class PublisherJointTrajectory(Node):
             "controller_name", "position_trajectory_controller")
         self.declare_parameter("wait_sec_between_publish", 6)
         self.declare_parameter("goal_names", ["pos1", "pos2"])
-        self.declare_parameter("joints")
+        self.declare_parameter("joints", Parameter.Type.STRING_ARRAY)
         self.declare_parameter("check_starting_point", False)
-        self.declare_parameter("starting_point_limits")
+        self.declare_parameter("starting_point_limits", [])
 
         # Read parameters
         controller_name = self.get_parameter("controller_name").value
@@ -73,7 +73,7 @@ class PublisherJointTrajectory(Node):
         # Read all positions from parameters
         self.goals = []
         for name in goal_names:
-            self.declare_parameter(name)
+            self.declare_parameter(name, Parameter.Type.DOUBLE_ARRAY)
             goal = self.get_parameter(name).value
             if goal is None or len(goal) == 0:
                 raise Exception(f'Values for goal "{name}" not set!')

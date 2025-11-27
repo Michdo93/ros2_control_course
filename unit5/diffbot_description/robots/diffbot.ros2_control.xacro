@@ -3,9 +3,8 @@
 
   <xacro:macro name="diffbot_ros2_control" params="name prefix use_fake_hardware:=^|false fake_sensor_commands:=^|false use_sim:=^|false">
     
-    <!-- Add the ros2_control XML tags below this line -->
-
-   
+  <!-- Add the ros2_control XML tags below this line -->
+  
 
   <!-- Add the ros2_control XML tags above this line -->
   </xacro:macro>

@@ -53,18 +53,23 @@ def generate_launch_description():
         parameters=[robot_description]
     )
 
-    spawn_entity = Node(package='spawn_robot',
-                        executable='spawn_entity_client.py',
-                        arguments=[robot_model_package,
-                                   robot_model_relative_path,
-                                   robot_model_file,
-                                   robot_name,
-                                   position_x,
-                                   position_y,
-                                   position_z],
-                        output='screen')
+    # Spawn the Robot #
+    gz_spawn_entity = Node(
+        package="ros_gz_sim",
+        executable="create",
+        name="my_robot_spawn",
+        arguments=[
+            "-name", robot_name,
+            "-allow_renaming", "true",
+            "-topic", "robot_description",
+            "-x", position_x,
+            "-y", position_y,
+            "-z", position_z,
+        ],
+        output="screen",
+    )
 
     return LaunchDescription([
         node_robot_state_publisher,
-        spawn_entity,
+        gz_spawn_entity,
     ])
