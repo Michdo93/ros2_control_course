@@ -14,21 +14,7 @@ import xacro
 
 
 def generate_launch_description():
-    """
-    # Gazebo launch
-    pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
-
-    # Gazebo world: configure as needed
-    pkg_gazebo_world = get_package_share_directory('spawn_rrbot')
-    world_relative_path = 'worlds'
-    world_filename = 'empty.world'
-
-    gazebo = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(pkg_gazebo_ros, 'launch', 'gazebo.launch.py'),
-        )
-    )
-    """
+    
     # Robot model: configure as needed (for robot_state_publisher & spawn_entity_client.py)
     robot_model_package = "solo_description"
     robot_model_relative_path = "description"
@@ -53,18 +39,23 @@ def generate_launch_description():
         parameters=[robot_description]
     )
 
-    spawn_entity = Node(package='spawn_solo',
-                        executable='spawn_entity_client.py',
-                        arguments=[robot_model_package,
-                                   robot_model_relative_path,
-                                   robot_model_file,
-                                   robot_name,
-                                   position_x,
-                                   position_y,
-                                   position_z],
-                        output='screen')
+    # Spawn the Robot #
+    gz_spawn_entity = Node(
+        package="ros_gz_sim",
+        executable="create",
+        name="my_robot_spawn",
+        arguments=[
+            "-name", robot_name,
+            "-allow_renaming", "true",
+            "-topic", "robot_description",
+            "-x", position_x,
+            "-y", position_y,
+            "-z", position_z,
+        ],
+        output="screen",
+    )
 
     return LaunchDescription([
         node_robot_state_publisher,
-        spawn_entity,
+        gz_spawn_entity,
     ])
